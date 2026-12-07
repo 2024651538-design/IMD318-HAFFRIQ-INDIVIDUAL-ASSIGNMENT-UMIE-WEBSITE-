@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery | Umi's World</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div class="page-loader" id="pageLoader" role="status" aria-live="polite">
+  <span class="page-loader-spinner" aria-hidden="true"></span>
+  <span class="page-loader-text">Loading Umi's World...</span>
+</div>
+  <header class="site-header">
+    <a class="brand" href="index.html">♡ Umi's World</a>
+
+    <button
+      class="menu-button"
+      id="menuButton"
+      type="button"
+      aria-label="Open navigation"
+      aria-expanded="false"
+    >☰</button>
+
+    <nav class="navigation" id="navigation" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="journey.html">Journey</a>
+      <a href="skills.html">Skills</a>
+      <a href="interest.html">Interest</a>
+      <a href="gallery.html" aria-current="page">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <button
+      class="theme-button"
+      id="themeButton"
+      type="button"
+      aria-label="Change colour theme"
+    >☾</button>
+  </header>
+
+  <main class="page umi-gallery-page">
+    <!-- Original 3D spinning gallery -->
+    <section class="memory-gallery" aria-labelledby="gallery-title">
+      <header class="memory-heading">
+        <p class="eyebrow">A little collection of moments</p>
+        <h1 id="gallery-title">Umi's Little Memory Wonderland <span>♡</span></h1>
+        <p>Little moments, precious memories and pieces of my heart.</p>
+        <span class="handwritten">Every picture tells a little story...</span>
+      </header>
+
+      <div
+        class="memory-stage"
+        id="memoryStage"
+        aria-label="Interactive floating photo gallery"
+      >
+        <div class="magic-decorations" id="magicDecorations" aria-hidden="true"></div>
+        <div class="memory-ring" id="memoryRing"></div>
+        <div class="memory-message" id="memoryMessage" aria-live="polite"></div>
+      </div>
+
+      <p class="memory-count" id="memoryCount" aria-live="polite"></p>
+
+      <div class="memory-controls" aria-label="Gallery controls">
+        <button type="button" id="spinToggle" aria-label="Pause gallery rotation">Ⅱ Pause</button>
+        <button type="button" id="rotateLeft" aria-label="Rotate left">↶ Left</button>
+        <button type="button" id="rotateRight" aria-label="Rotate right">Right ↷</button>
+        <button type="button" id="slowSpin" aria-label="Return to slow rotation">♡ Slow spin</button>
+        <button type="button" id="surpriseSpin" aria-label="Start a surprise spin">✦ Surprise</button>
+        <button type="button" id="heartBurst" aria-label="Send a burst of hearts">♡ Send love</button>
+      </div>
+
+      <p class="gallery-hint">Drag or swipe to explore · Select a photo to view it</p>
+    </section>
+
+    <!-- New photo and video gallery, below the original gallery -->
+    <section class="more-memories" aria-labelledby="more-memories-title">
+      <header class="more-memories-heading">
+        <p class="eyebrow">More than just photographs</p>
+        <h2 id="more-memories-title">Beyond the Little Moments</h2>
+        <p>
+          Some moments deserve more than a place in memory. A collection of little
+          adventures, familiar faces, random snapshots and moments I wish I could
+          keep forever.
+        </p>
+      </header>
+
+      <div class="media-filters" role="group" aria-label="Filter memories">
+        <button class="media-filter active" type="button" data-media-filter="all" aria-pressed="true">
+          All Memories
+        </button>
+        <button class="media-filter" type="button" data-media-filter="photo" aria-pressed="false">
+          Photos
+        </button>
+        <button class="media-filter" type="button" data-media-filter="video" aria-pressed="false">
+          Videos
+        </button>
+      </div>
+
+      <div class="memory-masonry" id="memoryMasonry" aria-live="polite"></div>
+
+      <button class="view-more-button" id="viewMoreMemories" type="button">
+        View More Memories
+      </button>
+    </section>
+  </main>
+
+  <!-- Original 3D gallery photo dialog -->
+  <dialog class="memory-dialog" id="memoryDialog" aria-label="Selected memory">
+    <button class="dialog-close" id="dialogClose" type="button" aria-label="Close memory">×</button>
+    <button class="dialog-arrow dialog-prev" id="dialogPrev" type="button" aria-label="Previous memory">‹</button>
+
+    <figure>
+      <img id="dialogImage" src="" alt="">
+      <figcaption>
+        <h2 id="dialogTitle"></h2>
+        <p id="dialogCaption"></p>
+        <time id="dialogDate"></time>
+      </figcaption>
+    </figure>
+
+    <button class="dialog-arrow dialog-next" id="dialogNext" type="button" aria-label="Next memory">›</button>
+  </dialog>
+
+  <!-- New photo/video lightbox -->
+  <dialog class="media-lightbox" id="mediaLightbox" aria-label="Memory viewer">
+    <button class="media-lightbox-close" id="mediaLightboxClose" type="button" aria-label="Close memory">×</button>
+    <button class="media-lightbox-arrow media-lightbox-prev" id="mediaLightboxPrev" type="button" aria-label="Previous memory">‹</button>
+
+    <figure>
+      <img class="lightbox-photo" id="lightboxPhoto" src="" alt="" hidden>
+      <video class="lightbox-video" id="lightboxVideo" controls playsinline preload="metadata" hidden></video>
+      <figcaption>
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxCaption"></p>
+        <time id="lightboxDate"></time>
+      </figcaption>
+    </figure>
+
+    <button class="media-lightbox-arrow media-lightbox-next" id="mediaLightboxNext" type="button" aria-label="Next memory">›</button>
+  </dialog>
+
+  <footer class="footer site-footer">
+    <div class="footer-inner">
+      <p>© 2026 Haffriq Miri, Sarawak</p>
+    </div>
+  </footer>
+</body>
+</html>

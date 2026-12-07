@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interest | Umi's World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div class="page-loader" id="pageLoader" role="status" aria-live="polite">
+  <span class="page-loader-spinner" aria-hidden="true"></span>
+  <span class="page-loader-text">Loading Umi's World...</span>
+</div>
+  <header class="site-header">
+    <a class="brand" href="index.html">♡ Umi's World</a>
+    <button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="navigation" id="navigation" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="journey.html">Journey</a><a href="skills.html">Skills</a><a href="interest.html">Interest</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a>
+    </nav>
+    <button class="theme-button" id="themeButton" aria-label="Change colour theme">☾</button>
+  </header>
+
+  <main class="page">
+    <section class="content-card">
+      <p class="eyebrow">Things I enjoy</p>
+      <h1>My interests</h1>
+      <p>Welcome to My Interest so there's plenty of thing that I Likes here</p>
+<section class="soundtrack-section" aria-labelledby="soundtrack-title">
+  <header class="section-heading">
+    <p class="eyebrow">Umie music corner</p>
+    <h2 id="soundtrack-title">Umie Soundtrack</h2>
+    <p>A collection of songs that remind Me of different feelings, moments and little parts of life.</p>
+  </header>
+
+  <div class="mood-grid" id="moodGrid">
+    <button class="mood-card active" type="button" data-category="all">
+      <span class="mood-icon">♫</span>
+      <strong>All songs</strong>
+      <small>Her music collection</small>
+    </button>
+
+    <button class="mood-card" type="button" data-category="comfort">
+      <span class="mood-icon">♡</span>
+      <strong>My Comfort Songs</strong>
+      <small>Songs that I will never get tired of.</small>
+    </button>
+
+    <button class="mood-card" type="button" data-category="night">
+      <span class="mood-icon">☾</span>
+      <strong>Late Night Thoughts</strong>
+      <small>Songs for quiet nights.</small>
+    </button>
+
+    <button class="mood-card" type="button" data-category="happy">
+      <span class="mood-icon">☼</span>
+      <strong>Happy Little Moments</strong>
+      <small>Songs that lift My mood.</small>
+    </button>
+
+    <button class="mood-card" type="button" data-category="nostalgia">
+      <span class="mood-icon">✧</span>
+      <strong>A Little Bit of Nostalgia</strong>
+      <small>Songs that bring back memories.</small>
+    </button>
+
+    <button class="mood-card" type="button" data-category="repeat">
+      <span class="mood-icon">↻</span>
+      <strong>On Repeat</strong>
+      <small>Songs that keep Me listening to.</small>
+    </button>
+  </div>
+
+  <div class="soundtrack-layout">
+    <div class="song-list" id="songList"></div>
+
+    <aside class="song-note">
+      <p class="eyebrow">A little note behind the song</p>
+      <h3 id="noteTitle">Choose a song</h3>
+      <p id="personalNote">
+      </p>
+    </aside>
+  </div>
+
+  <article class="interest-player" aria-label="Music player">
+    <div class="interest-track">
+      <div class="interest-cover" id="interestCover">♫</div>
+      <div>
+        <strong id="interestTitle">Choose a song</strong>
+        <span id="interestArtist">Example artist</span>
+      </div>
+    </div>
+
+    <div class="interest-controls">
+      <button type="button" id="interestPrevious" aria-label="Previous song">←</button>
+      <button type="button" id="interestPlay" aria-label="Play">▶</button>
+      <button type="button" id="interestNext" aria-label="Next song">→</button>
+    </div>
+
+    <div class="interest-progress">
+      <span id="interestCurrentTime">0:00</span>
+      <input
+        id="interestProgress"
+        type="range"
+        min="0"
+        max="100"
+        value="0"
+        aria-label="Track progress"
+      >
+      <span id="interestDuration">0:00</span>
+    </div>
+
+    <label class="interest-volume">
+      <span>Volume</span>
+      <input
+        id="interestVolume"
+        type="range"
+        min="0"
+        max="1"
+        step="0.05"
+        value="0.8"
+        aria-label="Volume"
+      >
+    </label>
+
+    <p class="interest-player-message" id="interestPlayerMessage" aria-live="polite"></p>
+    <audio id="interestAudio" preload="none"></audio>
+  </article>
+</section>
+<section class="interest-stories" aria-label="A few things about me">
+  <article class="interest-story">
+    <div class="story-image">
+      <img
+        src="Badminton.JPEG"
+        alt="Placeholder for a photo showing an interest"
+      >
+      <span class="story-number">01</span>
+    </div>
+
+    <div class="story-content">
+      <p class="story-label">01 — MY INTERESTS</p>
+      <h2>My favourite activities</h2>
+      <p>Chasing shuttlecocks and enjoying the simple thrill of the game. Badminton is my go-to way to stay active, clear my head, and spend time outdoors.</p>
+
+      <details class="story-more">
+        <summary>Explore this little world <span aria-hidden="true">＋</span></summary>
+        <p>Umi love to play badminton, other than that she love to watch tiktoks and playing roblox.</p>
+      </details>
+    </div>
+  </article>
+
+  <article class="interest-story story-reverse">
+    <div class="story-image">
+      <img
+        src="albumcover.JPEG"
+        alt="Placeholder for favourite music, food, or other things"
+      >
+      <span class="story-number">02</span>
+    </div>
+
+    <div class="story-content">
+      <p class="story-label">02 — MY PERSONAL TASTE</p>
+      <h2>A Playlist of Favourites</h2>
+      <p>Some songs just feel like home. Whether I need a boost of energy or something mellow to unwind to, these are the tracks I always find myself coming back to.</p>
+
+      <details class="story-more">
+        <summary>See a few favourites <span aria-hidden="true">＋</span></summary>
+        <p>this is Umi's favourite songs she loves to listen to this song almost everyday</p>
+      </details>
+    </div>
+  </article>
+
+  <article class="interest-story">
+    <div class="story-image">
+      <img
+        src="Shabuyaki.JPEG"
+        alt="Placeholder for a photo of an everyday moment"
+      >
+      <span class="story-number">03</span>
+    </div>
+
+    <div class="story-content">
+      <p class="story-label">03 — MY FAVOURITE FOOD SPOT</p>
+      <h2>Simple Pleasures</h2>
+      <p>A collection of comforting meals, favourite food spots, and the simple everyday moments that make ordinary days feel special.</p>
+    </div>
+  </article>
+</section>
+    </section>
+  </main>
+
+ <footer class="footer site-footer">
+  <div class="footer-inner">
+    <p>© 2026 Haffriq Miri, Sarawak</p>
+      </div>
+</footer>
